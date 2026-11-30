@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Not allowed | Campus Event &amp; Workshop Portal{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container text-center">
+    <div class="error-code">403</div>
+    <h1 class="h3">You do not have permission to do that</h1>
+    <p class="text-muted-soft">Only the person who added a workshop, or a coordinator, can change or delete it.</p>
+    <a class="btn btn-portal" href="{% url 'workshops:list' %}">Back to the catalog</a>
+  </div>
+</section>
+{% endblock %}

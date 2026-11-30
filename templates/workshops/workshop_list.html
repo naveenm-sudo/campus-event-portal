@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Workshop catalog | Campus Event &amp; Workshop Portal{% endblock %}
+
+{% block content %}
+<header class="page-header">
+  <div class="container">
+    <h1>Workshop catalog</h1>
+    <p>All sessions, earliest first. Five workshops are shown per page.</p>
+  </div>
+</header>
+
+<section class="section-tight">
+  <div class="container">
+    <form method="get" action="{% url 'workshops:list' %}" class="row g-2 mb-4" role="search">
+      <div class="col-sm-8 col-md-6">
+        <label for="q" class="visually-hidden">Search workshops</label>
+        <input type="search" id="q" name="q" value="{{ query }}" class="form-control" placeholder="Search by title, speaker or venue">
+      </div>
+      <div class="col-auto d-flex gap-2">
+        <button type="submit" class="btn btn-portal">Search</button>
+        {% if query %}<a href="{% url 'workshops:list' %}" class="btn btn-outline-secondary">Clear</a>{% endif %}
+      </div>
+    </form>
+
+    {% for workshop in page_obj %}
+      {% include "partials/workshop_row.html" %}
+    {% empty %}
+      <div class="empty-state">
+        <i class="bi bi-calendar-x"></i>
+        <h2 class="h5 mt-2">No workshops found</h2>
+        {% if query %}
+          <p class="text-muted-soft">Nothing matches &ldquo;{{ query }}&rdquo;. Try a different word or clear the search.</p>
+          <a href="{% url 'workshops:list' %}" class="btn btn-outline-portal">Show all workshops</a>
+        {% else %}
+          <p class="text-muted-soft">No workshops have been published yet.</p>
+          {% if user.is_authenticated %}
+            <a href="{% url 'workshops:add' %}" class="btn btn-portal">Add the first workshop</a>
+          {% endif %}
+        {% endif %}
+      </div>
+    {% endfor %}
+
+    {% include "partials/pagination.html" %}
+  </div>
+</section>
+{% endblock %}

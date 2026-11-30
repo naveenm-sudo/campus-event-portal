@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Edit {{ workshop.title }} | Campus Event &amp; Workshop Portal{% endblock %}
+
+{% block content %}
+<header class="page-header">
+  <div class="container">
+    <h1>Edit workshop</h1>
+    <p>Update the details for &ldquo;{{ workshop.title }}&rdquo;.</p>
+  </div>
+</header>
+
+<section class="section-tight">
+  <div class="container">
+    <div class="panel panel-wide">
+      {% url 'workshops:detail' workshop.pk as cancel_target %}
+      {% include "partials/workshop_form.html" with submit_label="Save changes" cancel_url=cancel_target %}
+    </div>
+  </div>
+</section>
+{% endblock %}

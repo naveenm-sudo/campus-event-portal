@@ -1,0 +1,58 @@
+{% with current=request.resolver_match.url_name %}
+<nav class="navbar navbar-expand-lg navbar-portal sticky-top" aria-label="Main navigation">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center gap-2" href="{% url 'workshops:home' %}">
+      <span class="brand-mark" aria-hidden="true">CW</span>
+      <span>Campus Workshops<span class="brand-sub">Postgraduate Computer Science</span></span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+            aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-3">
+        <li class="nav-item">
+          <a class="nav-link {% if current == 'home' %}active{% endif %}" href="{% url 'workshops:home' %}">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link {% if current == 'list' or current == 'detail' %}active{% endif %}" href="{% url 'workshops:list' %}">Workshops</a>
+        </li>
+        {% if user.is_authenticated %}
+        <li class="nav-item">
+          <a class="nav-link {% if current == 'dashboard' %}active{% endif %}" href="{% url 'workshops:dashboard' %}">Dashboard</a>
+        </li>
+        {% endif %}
+      </ul>
+
+      <div class="d-flex align-items-lg-center flex-column flex-lg-row gap-2">
+        {% if user.is_authenticated %}
+          <a class="btn btn-sm btn-on-dark" href="{% url 'workshops:add' %}"><i class="bi bi-plus-lg me-1"></i>Add workshop</a>
+          <div class="dropdown">
+            <button class="btn user-menu dropdown-toggle d-flex align-items-center gap-2" type="button"
+                    data-bs-toggle="dropdown" aria-expanded="false">
+              <img src="{{ nav_avatar }}" class="avatar avatar-sm" alt="">
+              <span>{{ user.username }}</span>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><a class="dropdown-item" href="{% url 'workshops:profile' %}">My profile</a></li>
+              <li><a class="dropdown-item" href="{% url 'workshops:dashboard' %}">Dashboard</a></li>
+              {% if user.is_staff %}<li><a class="dropdown-item" href="{% url 'admin:index' %}">Admin site</a></li>{% endif %}
+              <li><hr class="dropdown-divider"></li>
+              <li>
+                <form method="post" action="{% url 'workshops:logout' %}">
+                  {% csrf_token %}
+                  <button type="submit" class="dropdown-item">Log out</button>
+                </form>
+              </li>
+            </ul>
+          </div>
+        {% else %}
+          <a class="btn btn-sm btn-ghost-light" href="{% url 'workshops:login' %}">Log in</a>
+          <a class="btn btn-sm btn-on-dark" href="{% url 'workshops:signup' %}">Sign up</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</nav>
+{% endwith %}

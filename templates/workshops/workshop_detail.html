@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}{{ workshop.title }} | Campus Event &amp; Workshop Portal{% endblock %}
+
+{% block content %}
+<header class="page-header">
+  <div class="container">
+    <nav aria-label="Breadcrumb" class="mb-2">
+      <a href="{% url 'workshops:list' %}" class="text-white-50 text-decoration-none"><i class="bi bi-arrow-left me-1"></i>Back to the catalog</a>
+    </nav>
+    <h1>{{ workshop.title }}</h1>
+    <p>With {{ workshop.speaker_name }}</p>
+  </div>
+</header>
+
+<section class="section-tight">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-8">
+        <div class="panel">
+          <div class="mb-3">
+            {% if workshop.is_upcoming %}
+              <span class="badge-soft badge-upcoming">Upcoming</span>
+            {% else %}
+              <span class="badge-soft badge-past">Completed</span>
+            {% endif %}
+          </div>
+          <h2 class="h4">About this workshop</h2>
+          <p class="description-text mb-0">{{ workshop.description }}</p>
+        </div>
+      </div>
+
+      <div class="col-lg-4">
+        <div class="panel">
+          <h2 class="h4 mb-2">Session details</h2>
+          <ul class="fact-list">
+            <li><i class="bi bi-calendar-event"></i><span><span class="label">Date</span>{{ workshop.session_date|date:"l, j F Y" }}</span></li>
+            <li><i class="bi bi-clock"></i><span><span class="label">Time</span>{{ workshop.start_time|time:"g:i A" }} to {{ workshop.end_time|time:"g:i A" }}</span></li>
+            <li><i class="bi bi-geo-alt"></i><span><span class="label">Venue</span>{{ workshop.venue }}</span></li>
+            <li><i class="bi bi-people"></i><span><span class="label">Seat limit</span>{{ workshop.seat_limit }}</span></li>
+            <li><i class="bi bi-person-badge"></i><span><span class="label">Speaker</span>{{ workshop.speaker_name }}</span></li>
+            <li><i class="bi bi-person-check"></i><span><span class="label">Added by</span>{{ workshop.created_by.username }}</span></li>
+          </ul>
+
+          {% if can_manage %}
+          <div class="d-flex gap-2 mt-3">
+            <a class="btn btn-portal flex-fill" href="{% url 'workshops:edit' workshop.pk %}">Edit</a>
+            <a class="btn btn-outline-danger flex-fill" href="{% url 'workshops:delete' workshop.pk %}">Delete</a>
+          </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

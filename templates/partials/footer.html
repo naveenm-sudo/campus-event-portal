@@ -1,0 +1,34 @@
+<footer class="site-footer">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-6">
+        <h2>Campus Event &amp; Workshop Portal</h2>
+        <p class="mb-0 lead-narrow">Workshops, guest talks and hands-on sessions organised by the Postgraduate Computer Science Department. Find a session, check the venue and plan your week.</p>
+      </div>
+      <div class="col-6 col-md-3">
+        <h2>Explore</h2>
+        <ul>
+          <li><a href="{% url 'workshops:home' %}">Home</a></li>
+          <li><a href="{% url 'workshops:list' %}">Workshop catalog</a></li>
+          <li><a href="{% url 'workshops:dashboard' %}">Coordinator dashboard</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-md-3">
+        <h2>Account</h2>
+        <ul>
+          {% if user.is_authenticated %}
+            <li><a href="{% url 'workshops:profile' %}">My profile</a></li>
+            <li><a href="{% url 'workshops:add' %}">Add a workshop</a></li>
+          {% else %}
+            <li><a href="{% url 'workshops:login' %}">Log in</a></li>
+            <li><a href="{% url 'workshops:signup' %}">Create an account</a></li>
+          {% endif %}
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom d-flex flex-column flex-md-row justify-content-between gap-1">
+      <span>&copy; {% now "Y" %} Department of Computer Science (Postgraduate)</span>
+      <span>Built with Django</span>
+    </div>
+  </div>
+</footer>

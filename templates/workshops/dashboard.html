@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block title %}Coordinator dashboard | Campus Event &amp; Workshop Portal{% endblock %}
+
+{% block content %}
+<header class="page-header">
+  <div class="container d-flex flex-wrap justify-content-between align-items-end gap-3">
+    <div>
+      <h1>Coordinator dashboard</h1>
+      <p>{% if is_coordinator %}You can manage every workshop in the portal.{% else %}These are the workshops you added. Coordinators can see everyone&rsquo;s.{% endif %}</p>
+    </div>
+    <a class="btn btn-on-dark" href="{% url 'workshops:add' %}"><i class="bi bi-plus-lg me-1"></i>Add workshop</a>
+  </div>
+</header>
+
+<section class="section-tight">
+  <div class="container">
+    <div class="row g-3 mb-4">
+      <div class="col-6 col-lg-3">
+        <div class="stat-tile"><div class="value">{{ total_workshops }}</div><div class="caption">Workshops</div></div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="stat-tile"><div class="value">{{ upcoming_count }}</div><div class="caption">Upcoming</div></div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="stat-tile"><div class="value">{{ total_seats }}</div><div class="caption">Seats across all sessions</div></div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="stat-tile accent">
+          <div class="caption">Next session</div>
+          {% if next_workshop %}
+            <div class="fw-semibold">{{ next_workshop.title|truncatechars:28 }}</div>
+            <div class="caption">{{ next_workshop.session_date|date:"j M" }}, {{ next_workshop.start_time|time:"g:i A" }}</div>
+          {% else %}
+            <div class="fw-semibold">None scheduled</div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+    {% if page_obj.paginator.count %}
+    <div class="table-wrap">
+      <div class="table-responsive">
+        <table class="table table-portal align-middle">
+          <thead>
+            <tr>
+              <th scope="col">Title</th>
+              <th scope="col">Speaker</th>
+              <th scope="col">Date</th>
+              <th scope="col">Venue</th>
+              <th scope="col">Seats</th>
+              {% if is_coordinator %}<th scope="col">Added by</th>{% endif %}
+              <th scope="col" class="text-end">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for workshop in page_obj %}
+            <tr>
+              <td>
+                <a class="fw-semibold text-decoration-none" href="{{ workshop.get_absolute_url }}">{{ workshop.title }}</a>
+                {% if not workshop.is_upcoming %}<span class="badge-soft badge-past ms-1">Completed</span>{% endif %}
+              </td>
+              <td>{{ workshop.speaker_name }}</td>
+              <td class="text-nowrap">{{ workshop.session_date|date:"j M Y" }}<br><small class="text-muted-soft">{{ workshop.start_time|time:"g:i A" }}</small></td>
+              <td>{{ workshop.venue }}</td>
+              <td>{{ workshop.seat_limit }}</td>
+              {% if is_coordinator %}<td>{{ workshop.created_by.username }}</td>{% endif %}
+              <td class="text-end text-nowrap">
+                <a class="btn btn-sm btn-outline-portal" href="{% url 'workshops:edit' workshop.pk %}">Edit</a>
+                <a class="btn btn-sm btn-outline-danger" href="{% url 'workshops:delete' workshop.pk %}">Delete</a>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    {% include "partials/pagination.html" %}
+    {% else %}
+    <div class="empty-state">
+      <i class="bi bi-journal-plus"></i>
+      <h2 class="h5 mt-2">You have not added a workshop yet</h2>
+      <p class="text-muted-soft">Publish your first session and it will show up here and in the public catalog.</p>
+      <a class="btn btn-portal" href="{% url 'workshops:add' %}">Add a workshop</a>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% if page_obj.paginator.count > 0 %}
+<nav aria-label="Page navigation" class="mt-4">
+  <ul class="pagination pagination-portal justify-content-center flex-wrap mb-0">
+    {% if page_obj.has_previous %}
+      <li class="page-item"><a class="page-link" href="?page={{ page_obj.previous_page_number }}{{ query_string }}" rel="prev">Previous</a></li>
+    {% else %}
+      <li class="page-item disabled"><span class="page-link" aria-disabled="true">Previous</span></li>
+    {% endif %}
+
+    {% for item in page_items %}
+      {% if item.ellipsis %}
+        <li class="page-item disabled"><span class="page-link">&hellip;</span></li>
+      {% elif item.number == page_obj.number %}
+        <li class="page-item active" aria-current="page"><span class="page-link">{{ item.number }}</span></li>
+      {% else %}
+        <li class="page-item"><a class="page-link" href="?page={{ item.number }}{{ query_string }}">{{ item.number }}</a></li>
+      {% endif %}
+    {% endfor %}
+
+    {% if page_obj.has_next %}
+      <li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}{{ query_string }}" rel="next">Next</a></li>
+    {% else %}
+      <li class="page-item disabled"><span class="page-link" aria-disabled="true">Next</span></li>
+    {% endif %}
+  </ul>
+  <p class="pager-caption">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}, showing {{ page_obj.start_index }} to {{ page_obj.end_index }} of {{ page_obj.paginator.count }}</p>
+</nav>
+{% endif %}

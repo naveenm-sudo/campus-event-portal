@@ -1,0 +1,30 @@
+<form method="post" data-validate>
+  {% csrf_token %}
+
+  {% if form.non_field_errors %}
+    <div class="alert alert-danger" role="alert">
+      {% for error in form.non_field_errors %}<div>{{ error }}</div>{% endfor %}
+    </div>
+  {% endif %}
+
+  {% include "partials/form_field.html" with field=form.title %}
+  {% include "partials/form_field.html" with field=form.speaker_name %}
+
+  <div class="row">
+    <div class="col-md-4">{% include "partials/form_field.html" with field=form.session_date %}</div>
+    <div class="col-md-4 col-6">{% include "partials/form_field.html" with field=form.start_time %}</div>
+    <div class="col-md-4 col-6">{% include "partials/form_field.html" with field=form.end_time %}</div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-8">{% include "partials/form_field.html" with field=form.venue %}</div>
+    <div class="col-md-4">{% include "partials/form_field.html" with field=form.seat_limit %}</div>
+  </div>
+
+  {% include "partials/form_field.html" with field=form.description %}
+
+  <div class="d-flex flex-wrap gap-2 mt-4">
+    <button type="submit" class="btn btn-portal">{{ submit_label }}</button>
+    <a class="btn btn-outline-secondary" href="{{ cancel_url }}">Cancel</a>
+  </div>
+</form>

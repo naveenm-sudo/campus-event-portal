@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Delete {{ workshop.title }} | Campus Event &amp; Workshop Portal{% endblock %}
+
+{% block content %}
+<header class="page-header">
+  <div class="container">
+    <h1>Delete workshop</h1>
+    <p>This cannot be undone.</p>
+  </div>
+</header>
+
+<section class="section-tight">
+  <div class="container">
+    <div class="panel panel-narrow">
+      <h2 class="h4">Delete &ldquo;{{ workshop.title }}&rdquo;?</h2>
+      <p class="text-muted-soft">
+        {{ workshop.session_date|date:"j F Y" }}, {{ workshop.start_time|time:"g:i A" }} at {{ workshop.venue }}, with {{ workshop.speaker_name }}.
+        The workshop will be removed from the catalog for everyone.
+      </p>
+      <form method="post" class="d-flex flex-wrap gap-2">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Yes, delete workshop</button>
+        <a class="btn btn-outline-secondary" href="{{ workshop.get_absolute_url }}">Keep it</a>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Sign up | Campus Event &amp; Workshop Portal{% endblock %}
+
+{% block content %}
+<header class="page-header">
+  <div class="container">
+    <h1>Create your account</h1>
+    <p>Sign up to add workshops and manage the ones you publish.</p>
+  </div>
+</header>
+
+<section class="section-tight">
+  <div class="container">
+    <div class="panel panel-narrow">
+      <form method="post" enctype="multipart/form-data" data-validate>
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+          <div class="alert alert-danger" role="alert">
+            {% for error in form.non_field_errors %}<div>{{ error }}</div>{% endfor %}
+          </div>
+        {% endif %}
+
+        {% include "partials/form_field.html" with field=form.username %}
+        {% include "partials/form_field.html" with field=form.email %}
+        {% include "partials/form_field.html" with field=form.password1 %}
+        {% include "partials/form_field.html" with field=form.password2 %}
+
+        <div class="d-flex align-items-start gap-3">
+          <img id="avatar-preview" src="{% static 'images/default-avatar.svg' %}" alt="Profile photo preview" class="avatar avatar-preview">
+          <div class="flex-grow-1">
+            {% include "partials/form_field.html" with field=form.profile_image %}
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-portal w-100 mt-2">Create account</button>
+      </form>
+      <p class="text-center text-muted-soft mt-3 mb-0">Already registered? <a href="{% url 'workshops:login' %}">Log in</a></p>
+    </div>
+  </div>
+</section>
+{% endblock %}

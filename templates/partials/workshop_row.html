@@ -1,0 +1,24 @@
+<article class="workshop-row {% if not workshop.is_upcoming %}is-past{% endif %}">
+  <div class="date-block" aria-hidden="true">
+    <span class="day">{{ workshop.session_date|date:"d" }}</span>
+    <span class="month">{{ workshop.session_date|date:"M Y" }}</span>
+  </div>
+  <div class="workshop-row-body">
+    <h3><a href="{{ workshop.get_absolute_url }}">{{ workshop.title }}</a></h3>
+    <div class="meta-line">
+      <span><i class="bi bi-person"></i>{{ workshop.speaker_name }}</span>
+      <span><i class="bi bi-clock"></i>{{ workshop.session_date|date:"D, j M" }}, {{ workshop.start_time|time:"g:i A" }} to {{ workshop.end_time|time:"g:i A" }}</span>
+      <span><i class="bi bi-geo-alt"></i>{{ workshop.venue }}</span>
+    </div>
+    <p class="mb-0 mt-2 text-muted-soft">{{ workshop.description|truncatechars:130 }}</p>
+  </div>
+  <div class="workshop-row-aside">
+    {% if workshop.is_upcoming %}
+      <span class="badge-soft badge-upcoming">Upcoming</span>
+    {% else %}
+      <span class="badge-soft badge-past">Completed</span>
+    {% endif %}
+    <span class="seat-count"><i class="bi bi-people me-1"></i>{{ workshop.seat_limit }} seats</span>
+    <a class="btn btn-sm btn-outline-portal" href="{{ workshop.get_absolute_url }}">View details</a>
+  </div>
+</article>

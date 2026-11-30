@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}My profile | Campus Event &amp; Workshop Portal{% endblock %}
+
+{% block content %}
+<header class="page-header">
+  <div class="container">
+    <h1>My profile</h1>
+    <p>Your account details and profile photo.</p>
+  </div>
+</header>
+
+<section class="section-tight">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-5">
+        <div class="panel text-center">
+          <img id="avatar-preview" src="{{ profile.image_url }}" alt="Profile photo of {{ user.username }}" class="avatar avatar-lg mx-auto mb-3">
+          <h2 class="h4 mb-0">{{ user.username }}</h2>
+          <p class="text-muted-soft mb-1">{{ user.email|default:"No email on file" }}</p>
+          <p class="small text-muted-soft mb-3">Member since {{ profile.created_at|date:"j F Y" }}</p>
+          {% if user_is_coordinator %}<span class="badge-soft badge-upcoming">Coordinator</span>{% endif %}
+        </div>
+
+        <div class="panel mt-4">
+          <h2 class="h4">Replace profile photo</h2>
+          <form method="post" enctype="multipart/form-data" data-validate>
+            {% csrf_token %}
+            {% include "partials/form_field.html" with field=form.profile_image %}
+            <button type="submit" class="btn btn-portal">Upload photo</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="col-lg-7">
+        <div class="panel">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <h2 class="h4 mb-0">My workshops ({{ my_workshop_count }})</h2>
+            <a class="btn btn-sm btn-outline-portal" href="{% url 'workshops:add' %}">Add workshop</a>
+          </div>
+          {% for workshop in my_workshops %}
+            <div class="d-flex justify-content-between align-items-center gap-3 py-3 border-top">
+              <div>
+                <a href="{{ workshop.get_absolute_url }}" class="fw-semibold text-decoration-none">{{ workshop.title }}</a>
+                <div class="small text-muted-soft">{{ workshop.session_date|date:"j M Y" }} at {{ workshop.venue }}</div>
+              </div>
+              <a class="btn btn-sm btn-outline-secondary" href="{% url 'workshops:edit' workshop.pk %}">Edit</a>
+            </div>
+          {% empty %}
+            <p class="text-muted-soft border-top pt-3 mb-0">You have not added any workshops yet.</p>
+          {% endfor %}
+          {% if my_workshop_count > 5 %}
+            <a class="d-inline-block mt-2" href="{% url 'workshops:dashboard' %}">See all in the dashboard</a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
